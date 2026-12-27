@@ -1,0 +1,128 @@
+{
+  "name": "hookguard-webhook-monitor",
+  "displayName": "HookGuard Webhook Monitor",
+  "main": "./out/extension.js",
+  "description": "View WooCommerce webhook health status and failed or disabled webhook entries in a VS Code sidebar panel, with demo/mock data fallback and replay action UI.",
+  "version": "1.0.1",
+  "publisher": "RishabhNegi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rishn1920/hookguard-vscode-extension.git"
+  },
+  "homepage": "https://github.com/rishn1920/hookguard-vscode-extension#readme",
+  "bugs": {
+    "url": "https://github.com/rishn1920/hookguard-vscode-extension/issues"
+  },
+  "engines": {
+    "vscode": "^1.150.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "woocommerce",
+    "webhook",
+    "dead-letter-queue",
+    "retry",
+    "ecommerce"
+  ],
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#6366f1",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onCommand:hookguard.checkWebhooks",
+    "onCommand:hookguard.replayWebhook",
+    "onView:hookguardWebhookPanel"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "hookguard.checkWebhooks",
+        "title": "HookGuard: Check Webhook Health",
+        "category": "HookGuard",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "hookguard.replayWebhook",
+        "title": "HookGuard: Replay Failed Webhook",
+        "category": "HookGuard",
+        "icon": "$(sync)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "hookguard",
+          "title": "HookGuard",
+          "icon": "$(hook)"
+        }
+      ]
+    },
+    "views": {
+      "hookguard": [
+        {
+          "id": "hookguardWebhookPanel",
+          "name": "Webhook Monitor",
+          "icon": "$(issue)"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "hookguard.checkWebhooks",
+          "when": "view == hookguardWebhookPanel",
+          "group": "navigation"
+        },
+        {
+          "command": "hookguard.replayWebhook",
+          "when": "view == hookguardWebhookPanel",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "title": "HookGuard Configuration",
+      "properties": {
+        "hookguard.apiEndpoint": {
+          "type": "string",
+          "title": "API Endpoint",
+          "description": "Reserved for HookGuard API URL (not yet wired into the webview in v1.0.1; panel currently uses placeholder endpoint with mock fallback)",
+          "default": ""
+        },
+        "hookguard.apiKey": {
+          "type": "string",
+          "title": "API Key",
+          "description": "Reserved for HookGuard API authentication key (not yet read from VS Code settings by the webview in v1.0.1)",
+          "default": ""
+        },
+        "hookguard.pollInterval": {
+          "type": "number",
+          "title": "Poll Interval (seconds)",
+          "description": "Reserved for future polling configuration (not yet read by the webview in v1.0.1; panel currently refreshes every 60 seconds)",
+          "default": 300,
+          "minimum": 60
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/vscode": "^1.150.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^7.1.2"
+  }
+}
